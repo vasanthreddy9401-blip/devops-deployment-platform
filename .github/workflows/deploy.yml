@@ -1,0 +1,73 @@
+name: DevOps Deployment
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deployment:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # ==============================
+      # CODE
+      # ==============================
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Code
+        id: code
+        run: |
+          echo "Processing code..."
+          sleep 10
+          echo "Code processing completed successfully"
+
+
+      # ==============================
+      # BUILD
+      # ==============================
+
+      - name: Build
+        id: build
+        run: |
+          echo "Building application..."
+          sleep 10
+          echo "Build completed successfully"
+
+
+      # ==============================
+      # TEST
+      # ==============================
+
+      - name: Test
+        id: test
+        run: |
+          echo "Running tests..."
+          sleep 10
+          echo "All tests passed successfully"
+
+
+      # ==============================
+      # DEPLOY
+      # ==============================
+
+      - name: Deploy
+        id: deploy
+        run: |
+          echo "Deploying application..."
+          sleep 10
+          echo "Application deployed successfully"
+
+
+      # ==============================
+      # RUNNING
+      # ==============================
+
+      - name: Running
+        id: running
+        run: |
+          echo "Starting application..."
+          sleep 10
+          echo "Application is now running"

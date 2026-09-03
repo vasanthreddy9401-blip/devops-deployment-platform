@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DevOps Deployment Automation Platform</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>DevOps Deployment Automation Platform</h1>
+
+        <p class="subtitle">
+            Automated CI/CD and Cloud Deployment Platform
+        </p>
+
+        <!-- Deployment Status -->
+        <div class="status-card">
+
+            <h2>Deployment Status</h2>
+
+            <div class="status-item">
+                <span>Status</span>
+                <strong class="running" id="deployment-status">● RUNNING</strong>
+            </div>
+
+            <div class="status-item">
+                <span>Environment</span>
+                <strong id="environmentStatus">DEVELOPMENT</strong>
+            </div>
+
+            <div class="status-item">
+                <span>Version</span>
+                <strong id="versionStatus">1.0.0</strong>
+            </div>
+
+            <div class="status-item">
+    <span>GitHub Run ID</span>
+    <strong id="githubRunId">-</strong>
+</div>
+
+<div class="status-item">
+    <span>GitHub Actions</span>
+
+    <a
+        id="githubRunLink"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        Open GitHub Actions →
+    </a>
+</div>
+            
+
+        </div>
+        
+
+        <!-- CI/CD Pipeline -->
+<div class="pipeline-card">
+
+    <h2>CI/CD Pipeline</h2>
+
+    <div class="pipeline">
+
+        <div class="stage" id="stageCode">
+            <div class="stage-icon">💻</div>
+            <span>Code</span>
+        </div>
+
+        <div class="line" id="line1"></div>
+
+        <div class="stage" id="stageBuild">
+            <div class="stage-icon">🔨</div>
+            <span>Build</span>
+        </div>
+
+        <div class="line" id="line2"></div>
+
+        <div class="stage" id="stageTest">
+            <div class="stage-icon">🧪</div>
+            <span>Test</span>
+        </div>
+
+        <div class="line" id="line3"></div>
+
+        <div class="stage" id="stageDeploy">
+            <div class="stage-icon">🚀</div>
+            <span>Deploy</span>
+        </div>
+
+        <div class="line" id="line4"></div>
+
+        <div class="stage" id="stageRunning">
+            <div class="stage-icon pipeline-success">✓</div>
+            <span>Running</span>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Deployment History -->
+<div class="history-card">
+
+    <h2>Deployment History</h2>
+
+    <div id="deploymentHistory">
+        <p>Loading deployment history...</p>
+    </div>
+
+</div>
+
+<!-- Deployment Logs -->
+<div class="logs-card">
+
+    <h2>Deployment Logs</h2>
+
+    <div class="log">
+        <span class="log-time">10:24:01</span>
+        <span class="log-success">[SUCCESS]</span>
+        <span>Deployment process started</span>
+    </div>
+
+    <div class="log">
+        <span class="log-time">10:24:03</span>
+        <span class="log-success">[SUCCESS]</span>
+        <span>Application build completed</span>
+    </div>
+
+    <div class="log">
+        <span class="log-time">10:24:05</span>
+        <span class="log-success">[SUCCESS]</span>
+        <span>Tests completed successfully</span>
+    </div>
+
+    <div class="log">
+        <span class="log-time">10:24:07</span>
+        <span class="log-success">[SUCCESS]</span>
+        <span>Application deployed</span>
+    </div>
+
+    <div class="log">
+        <span class="log-time">10:24:08</span>
+        <span class="log-success">[SUCCESS]</span>
+        <span>Deployment is now RUNNING</span>
+    </div>
+
+</div>
+
+<div class="github-control">
+
+    <label for="githubUrl">
+        GitHub Repository
+    </label>
+
+    <input
+        type="url"
+        id="githubUrl"
+        placeholder="https://github.com/username/repository"
+    >
+
+</div>
+
+<div class="github-status-card">
+
+    <h3>GitHub Actions Status</h3>
+
+    <div id="githubStatusBadge" class="status-badge">
+        CHECKING...
+    </div>
+
+    <p id="githubWorkflow">
+        Workflow: Loading...
+    </p>
+
+    <p id="githubStatus">
+        Status: Loading...
+    </p>
+
+    <p id="githubConclusion">
+        Conclusion: Loading...
+    </p>
+
+</div>
+
+<div class="environment-control">
+
+    <label for="environment">
+        Deployment Environment
+    </label>
+
+    <select id="environment">
+        <option value="DEVELOPMENT">DEVELOPMENT</option>
+        <option value="TESTING">TESTING</option>
+        <option value="PRODUCTION">PRODUCTION</option>
+    </select>
+
+</div>
+
+<div id="productionWarning" class="production-warning">
+
+    <h3>⚠️ Production Deployment</h3>
+
+    <p>
+        You are about to deploy to the PRODUCTION environment.
+        Please confirm before continuing.
+    </p>
+
+    <button id="confirmProduction">
+        Confirm Production Deployment
+    </button>
+
+    <button id="cancelProduction">
+        Cancel
+    </button>
+
+</div>
+
+<button id="deployButton">
+    🚀 Start Deployment
+</button>
+
+        <!-- Backend Status Button -->
+        <button id="statusButton">
+            Check Deployment Status
+        </button>
+
+        <p id="statusMessage"></p>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
