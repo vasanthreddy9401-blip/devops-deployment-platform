@@ -31,7 +31,9 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+    "https://devops-deployment-platform-frontend-lilac.vercel.app"
+],
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -158,57 +160,6 @@ def health_check():
         "status": "healthy"
     }
 
-
-# =========================================================
-# GENERAL STATUS
-# =========================================================
-
-@app.get("/api/github-status")
-def get_status():
-
-    url = "https://api.github.com/repos/vasanthreddy9401-blip/INTERFACE-OF-LOGIN-PAGE/actions/runs"
-
-    headers = {
-        "Authorization": f"Bearer {GITHUB_TOKEN}",
-        "Accept": "application/vnd.github+json"
-    }
-
-    try:
-        response = requests.get(
-            url,
-            headers=headers,
-            timeout=10
-        )
-
-        if response.status_code == 200:
-
-            data = response.json()
-
-            latest_run = data["workflow_runs"][0]
-
-            return {
-    "project": "DevOps Deployment Automation Platform",
-    "status": "SUCCESS",
-    "environment": "DEVELOPMENT",
-    "workflow": latest_run["name"],
-    "workflow_status": latest_run["status"],
-    "conclusion": latest_run["conclusion"],
-    "run_id": latest_run["id"],
-    "version": str(latest_run["run_number"]),
-    "html_url": latest_run["html_url"]
-}
-
-        return {
-            "status": "ERROR",
-            "message": f"GitHub API error: {response.status_code}"
-        }
-
-    except Exception as e:
-
-        return {
-            "status": "ERROR",
-            "message": str(e)
-        }
 
 # =========================================================
 # DEPLOYMENT LOGS
@@ -573,10 +524,7 @@ def get_github_status():
 @app.get("/api/github-pipeline")
 def get_github_pipeline(run_id: int = None):
 
-    repo = (
-        "vasanthreddy9401-blip/"
-        "INTERFACE-OF-LOGIN-PAGE"
-    )
+    repo = f"{GITHUB_OWNER}/{GITHUB_REPO}"
 
     headers = github_headers()
 
@@ -809,6 +757,10 @@ def get_github_pipeline(run_id: int = None):
                 elif "deploy" in step_name:
 
                     pipeline["deploy"] = step_status
+
+                elif "running" in step_name:
+
+                    pipeline["running"] = step_status
 
         # =================================================
         # WORKFLOW QUEUED
